@@ -26,24 +26,17 @@ func
   get src : - src.length 1
 
 func
-  arr src
-  if
-    isSome src
-    Array.from src
-    @
-
-func
   map src : ... arg
   if
     isSome src
     Array.prototype.map.apply src arg
-    @
+    arr
 
 func
   lines src
   if src
     src.split : regexp `\r\n|\r|\n` `g`
-    @
+    arr
 
 func
   isLineOpen src
@@ -73,7 +66,7 @@ func
   const INDENT `  `
   let lvl 0
   let prev ``
-  const buf : @
+  const buf : arr
 
   loop.iter
     set src : lines src
@@ -185,7 +178,7 @@ class
       loop.iter
         const pair pairs
         const
-          @ src tar
+          arr src tar
           pair.querySelectorAll `file-area`
         const key : String : new URL src.path `blob:/`
         fs.set key src.content
@@ -241,7 +234,7 @@ func
     isSome props
     loop.iter
       const
-        @ key val
+        arr key val
         Object.entries props
       when
         isSome val
@@ -257,7 +250,7 @@ func
   E FileArea void
     E `code` void name
     E `textarea`
-      #
+      obj
         let rows 12
         let placeholder "use.mac `jisp:prelude.mjs` ..."
       ' text
@@ -268,7 +261,7 @@ func
   E FileArea void
     E `code` void name
     E `textarea`
-      #
+      obj
         let rows 12
         let disabled ok
         let placeholder `Compiled code should appear here.`
@@ -284,7 +277,7 @@ func
   prn src
   let tar : c.reprNode src
   set tar : tar.trim
-  list
+  arr
     c.raw `console.log`
     + tar `:`
     ' src
@@ -313,18 +306,18 @@ console.log `hello world!`
 console.log `imported utility module:` u
 
 m.prn
-  list 10 20 30
+  arr 10 20 30
 ```
       fileTar `main.mjs`
 
     E `button`
-      #
+      obj
         let type `button`
         let onclick `this.parentNode.run()`
       ' `run [ctrl+enter]`
 
     E `span`
-      #
+      obj
         let class `hint`
         let data-role `hint`
         let hidden ok

@@ -43,7 +43,7 @@ export {
   isSome,
   spread,
   empty as '',
-  list,                        list                        as '@',
+  list, list as arr,           list                        as '@',
   dict,                        dict                        as '##',
   obj,                         obj                         as '#',
   get,                         get                         as '<-',
