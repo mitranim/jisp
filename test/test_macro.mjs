@@ -343,6 +343,11 @@ function testMacroSymSync(fun) {
   function testCompile(src, exp) {t.is(c.compileNode(mac(src)), exp)}
   function testKeyRef(tar, src, key) {ti.testKeyRef(mac(tar), src, key)}
 
+  function failCompile(src, exp) {
+    src = mac(src)
+    ti.fail(() => c.compileNode(src), exp)
+  }
+
   ctx = Object.create(null)
   ti.fail(() => mac(`one`),           `missing declaration of "one"`)
   ti.fail(() => mac(`one.two`),       `missing declaration of "one"`)
@@ -439,13 +444,10 @@ function testMacroSymSync(fun) {
   ctx = Object.create(null)
   ctx.one = {macro() {return this}, two: 123}
   test(`one`, ctx.one)
-  test(`one.two`, 123)
-  testCompile(`one.two`, `123`)
-
-  ti.fail(
-    () => mac(`one.three`),
-    `missing property "three" in {macro: [function macro], two: 123}`,
-  )
+  testKeyRef(`one.two`, ctx.one, `two`)
+  failCompile(`one.two`, `unable to usefully compile function [function macro]`)
+  failCompile(`one.three`, `unable to usefully compile function [function macro]`)
+  failCompile(`one.two.three`, `unable to usefully compile function [function macro]`)
 
   ctx = Object.create(null)
   ctx.one = function one() {throw Error(`unreachable`)}

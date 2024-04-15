@@ -4853,6 +4853,7 @@ t.test(function test_regexp() {
 t.test(function test_pipe() {
   let ctx
   function mac() {return p.pipe.apply(ctx, arguments)}
+  function com() {return c.compileNode(mac.apply(this, arguments))}
 
   ctx = null
   test()
@@ -4924,37 +4925,35 @@ t.test(function test_pipe() {
     t.eq(mac(10, [sym(``), 20], [[sym(``)]]), [[[10, 20]]])
 
     /*
-    Symbols with a leading dot are considered to be property references on the
-    empty name declaration. When the value referenced by the empty name is not
-    macroable or compilable, the property access should be performed at macro
-    time, under the same rules as everywhere else. When the value referenced
-    by the empty name is either macroable or compilable, macroing these symbols
-    should produce `KeyRef` just like elsewhere.
+    Symbols with a leading dot are considered to be property references on
+    whatever is declared under an empty name. When the value referenced by the
+    empty name is not macroable or compilable, the property access should be
+    performed at macro time, under the same rules as everywhere else. When the
+    value referenced by the empty name is either macroable or compilable,
+    macroing these symbols should produce `KeyRef` just like elsewhere.
     */
 
-    ti.fail(
-      () => mac({one: 10}, sym(`.`)),
-      `missing property "" in {one: 10}`,
-    )
+    t.is(com(10, sym(`.`)), `10[""]`)
+    t.is(com(10, sym(`.one`)), `10.one`)
+    t.is(com(10, sym(`.two`)), `10.two`)
+    t.is(com(10, sym(`.one.two`)), `10.one.two`)
+    t.is(com(10, sym(`.one`), sym(`.two`)), `10.one.two`)
+    t.is(com(10, sym(`.toString`)), `10.toString`)
 
-    ti.fail(
-      () => mac({one: 10}, sym(`.two`)),
-      `missing property "two" in {one: 10}`,
-    )
+    t.is(com({one: 10}, sym(`.`)), `({"one": 10})[""]`)
+    t.is(com({one: 10}, sym(`.one`)), `({"one": 10}).one`)
+    t.is(com({one: 10}, sym(`.two`)), `({"one": 10}).two`)
+    t.is(com({one: 10}, sym(`.one.two`)), `({"one": 10}).one.two`)
+    t.is(com({one: 10}, sym(`.one`), sym(`.two`)), `({"one": 10}).one.two`)
+    t.is(com({one: 10}, sym(`.toString`)), `({"one": 10}).toString`)
 
-    ti.testKeyRef(mac(10, sym(`.`)), 10, ``)
-
-    ti.testKeyRef(mac(10, sym(`.one`)), 10, `one`)
-
-    ti.testKeyRef(
-      mac(10, sym(`.one.two`)),
-      ti.testKeyRef(
-        mac(10, sym(`.one`)),
-        10,
-        `one`,
-      ),
-      `two`,
-    )
+    t.is(com([10, 20], sym(`.`)), `10(20)[""]`)
+    t.is(com([10, 20], sym(`.one`)), `10(20).one`)
+    t.is(com([10, 20], sym(`.two`)), `10(20).two`)
+    t.is(com([10, 20], sym(`.one.two`)), `10(20).one.two`)
+    t.is(com([10, 20], sym(`.one`), sym(`.two`)), `10(20).one.two`)
+    t.is(com([10, 20], sym(`.map`)), `10(20).map`)
+    t.is(com([10, 20], sym(`.toString`)), `10(20).toString`)
   }
 })
 
