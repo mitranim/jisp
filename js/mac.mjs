@@ -1975,8 +1975,8 @@ export function assignDecrement(val) {
 }
 
 /*
-Note: storing a regexp in the AST works fine because when compiling nodes, we
-convert regexps into their JS representations.
+Note: storing a regexp in the AST works fine because `compileNode` has special
+support for converting regexps into their JS source code representations.
 */
 export function regexp(src, flags) {
   c.reqArityBetween(arguments.length, 1, 2)

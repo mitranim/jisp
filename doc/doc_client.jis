@@ -72,25 +72,26 @@ func
     set src : lines src
     set src : src.trim
 
-    when
+    if
       not src
-      set prev src
-      when
-        last buf
-        buf.push src
-      continue
+      do
+        set prev src
+        if
+          last buf
+          buf.push src
+        continue
 
     const open : isLineOpen src
     const close : isLineClose src
-    when close : -- lvl
+    if close : -- lvl
 
-    when
+    if
       and open
         last buf
         not : isLineOpen prev
       buf.push ``
 
-    when
+    if
       and close
         not : last buf
         or
@@ -101,8 +102,8 @@ func
     buf.push : +
       INDENT.repeat lvl
       ' src
-    when close : buf.push ``
-    when open : ++ lvl
+    if close : buf.push ``
+    if open : ++ lvl
     set prev src
 
   buf.join "\n"
@@ -192,14 +193,14 @@ class
             ++ errs
           await : mod.ready ctx
           tar.setContent mod.tar
-          when run : await : use.async : mod.reqTarPath
+          if run : await : use.async : mod.reqTarPath
 
       not errs
 
     func
       hint show
       const hint : this.querySelectorAll `[data-role=hint]`
-      when hint : set hint.hidden : not show
+      if hint : set hint.hidden : not show
 
     func.async run
       console.clear
@@ -208,7 +209,7 @@ class
 
     func
       onKeyDown eve
-      when
+      if
         and
           eq eve.key `Enter`
           not eve.shiftKey
@@ -230,13 +231,13 @@ func
       c.reqStr type
       ' props
 
-  when
+  if
     isSome props
     loop.iter
       const
         arr key val
         Object.entries props
-      when
+      if
         isSome val
         tar.setAttribute key val
   tar.append : ... chi

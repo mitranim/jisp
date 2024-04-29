@@ -1,7 +1,7 @@
 /*
 This entrypoint script allows to run Jisp scripts in DOM environments such as
 browsers, similar to how `cli_deno.mjs` and `cli_node.mjs` run Jisp scripts in
-Deno and Node.
+Deno and Node. Not intended for production use.
 
 Setup:
 
