@@ -71,7 +71,7 @@ clean:
 
 mock.deno: export JISP_TARGET := $(TAR_DIR)
 mock.deno:
-	$(DENO) cli_deno.mjs main.jisp
+	$(DENO) cli_deno.mjs main.jis
 	$(OK)
 
 mock.deno.w:
@@ -79,7 +79,7 @@ mock.deno.w:
 
 mock.node: export JISP_TARGET := $(TAR_DIR)
 mock.node:
-	$(NODE) cli_node.mjs main.jisp
+	$(NODE) cli_node.mjs main.jis
 	$(OK)
 
 mock.node.w:

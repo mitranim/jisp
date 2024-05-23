@@ -27,7 +27,7 @@ make test.w
 Running Jisp code requires an entry script written in JS. An example is provided with the repository. See `cli_deno.mjs` and `cli_node.mjs`. Use any of the following Make tasks.
 
 ```sh
-touch main.jisp
+touch main.jis
 
 make mock.deno
 make mock.deno.w
