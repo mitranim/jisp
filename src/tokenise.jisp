@@ -5,11 +5,11 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Regexes ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (= tokens    `()  ;#`
-   recode    /^[^]*?(?=;.*[\n\r]?|""|"[^]*?(?:[^\\]")|''|'[^]*?(?:[^\\]')|\/[^\s]+\/[\w]*)/
+   recode    /^[^]*?(?=;.*[\n\r]?|"(?:[^"\\]|\\[^])*"|'(?:[^'\\]|\\[^])*'|\/[^\s]+\/[\w]*)/
              ;# ^ matches until first comment, '-string, "-string, or regex
    recomment /^;.*[\n\r]?/                     ; first comment
-   redstring /^""|^"[^]*?(?:[^\\]")[^\s):\[\]\{\}]*/   ; first " string + data until delimiter
-   resstring /^''|^'[^]*?(?:[^\\]')[^\s):\[\]\{\}]*/   ; first ' string + data until delimiter
+   redstring /^""|^"(?:[^"\\]|\\[^])*"[^\s):\[\]\{\}]*/   ; first " string + data until delimiter
+   resstring /^''|^'(?:[^'\\]|\\[^])*'[^\s):\[\]\{\}]*/   ; first ' string + data until delimiter
    rereg     /^\/[^\s]+\/[\w]*[^\s)]*/)        ; first regex + data until delimiter
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Utilities ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

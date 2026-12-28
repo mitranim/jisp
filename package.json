@@ -19,7 +19,7 @@
     "jisp": "./bin/jisp"
   },
   "scripts": {
-    "test": "./bin/build && ./bin/build",
+    "test": "./bin/build && ./bin/build && node test/tokenise.js",
     "reset": "./bin/build -r",
     "build": "./bin/build -s",
     "prepublish": "./bin/build -s"
